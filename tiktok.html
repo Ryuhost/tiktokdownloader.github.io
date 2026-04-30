@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Download TikTok Video - Tanpa Watermark BY Ryuhost⚡</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .result.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .video-info {
+            margin-bottom: 20px;
+        }
+
+        .video-thumbnail {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 10px;
+            margin: 0 auto 15px;
+            display: block;
+        }
+
+        .video-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .download-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .download-btn {
+            flex: 1;
+            background: #28a745;
+            margin: 0;
+        }
+
+        .download-btn.watermark {
+            background: #dc3545;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            display: none;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 12px;
+            margin-top: 20px;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #0c5460;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .download-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎵 TikTok Video Downloader(BY Ryuhost)</h1>
+        <div class="subtitle">Download video TikTok tanpa watermark dengan mudah hanya di Ryuhost</div>
+
+        <div class="input-group">
+            <label>🔗 Link Video TikTok Ya Broo</label>
+            <input type="text" id="videoUrl" placeholder="Contoh: https://www.tiktok.com/@username/video/1234567890" />
+        </div>
+
+        <button id="downloadBtn">📥 Proses & Download Video</button>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Memproses link video...</p>
+        </div>
+
+        <div class="error-message" id="errorMessage"></div>
+
+        <div class="result" id="result">
+            <div class="video-info">
+                <img id="thumbnail" class="video-thumbnail" alt="Thumbnail" />
+                <div class="video-title" id="videoTitle"></div>
+            </div>
+            <div class="download-buttons">
+                <button id="downloadNoWatermark" class="download-btn">🎬 Download Tanpa Watermark</button>
+                <button id="downloadWithWatermark" class="download-btn watermark">📱 Download Dengan Watermark</button>
+            </div>
+        </div>
+
+        <div class="info-box">
+            💡 <strong>Tips:</strong> Copy link video dari aplikasi TikTok, pastikan linknya valid dan video bersifat publik. 
+            Proses ini menggunakan API publik, jika gagal silakan coba beberapa kali atau gunakan link lain.
+        </div>
+    </div>
+
+    <script>
+        // API endpoints untuk download TikTok (menggunakan beberapa source sebagai fallback)
+        const API_ENDPOINTS = [
+            'https://tikwm.com/api/',
+            'https://api.tikmate.app/api/lookup'
+        ];
+
+        let currentVideoData = null;
+
+        document.getElementById('downloadBtn').addEventListener('click', async () => {
+            const url = document.getElementById('videoUrl').value.trim();
+            
+            if (!url) {
+                showError('❌ Silakan masukkan link video TikTok terlebih dahulu!');
+                return;
+            }
+
+            // Validasi URL TikTok
+            if (!url.includes('tiktok.com') && !url.includes('vt.tiktok.com')) {
+                showError('❌ Link yang dimasukkan bukan link TikTok yang valid!');
+                return;
+            }
+
+            // Reset tampilan
+            hideResult();
+            hideError();
+            showLoading(true);
+
+            try {
+                // Coba dengan API pertama (tikwm.com)
+                let videoData = await fetchTikWM(url);
+                
+                if (!videoData) {
+                    // Jika gagal, coba API kedua
+                    videoData = await fetchTikMate(url);
+                }
+
+                if (videoData && (videoData.videoUrl || videoData.video_url)) {
+                    currentVideoData = videoData;
+                    displayResult(videoData);
+                    showLoading(false);
+                    showResult();
+                } else {
+                    throw new Error('Tidak dapat mengambil data video');
+                }
+
+            } catch (error) {
+                showLoading(false);
+                showError('❌ Gagal memproses video. Pastikan link benar dan video bersifat publik. Error: ' + error.message);
+                console.error('Error:', error);
+            }
+        });
+
+        // Fungsi untuk fetch menggunakan TikWM API
+        async function fetchTikWM(url) {
+            try {
+                const response = await fetch('https://tikwm.com/api/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({ url: url })
+                });
+
+                if (!response.ok) return null;
+
+                const data = await response.json();
+                
+                if (data && data.code === 0 && data.data) {
+                    return {
+                        title: data.data.title || 'Video TikTok',
+                        thumbnail: data.data.cover || 'https://via.placeholder.com/300x400?text=TikTok+Video',
+                        videoUrl: data.data.play || data.data.wmplay,
+                        videoUrlNoWatermark: data.data.hdplay || data.data.play,
+                        videoUrlWatermark: data.data.wmplay
+                    };
+                }
+                return null;
+            } catch (error) {
+                console.error('TikWM API error:', error);
+                return null;
+            }
+        }
+
+        // Fungsi untuk fetch menggunakan TikMate API
+        async function fetchTikMate(url) {
+            try {
+                // Extract video ID dari URL
+                const videoId = extractVideoId(url);
+                if (!videoId) return null;
+
+                const response = await fetch('https://api.tikmate.app/api/lookup', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ url: url })
+                });
+
+                if (!response.ok) return null;
+
+                const data = await response.json();
+                
+                if (data && data.video_url) {
+                    return {
+                        title: `TikTok Video ${videoId}`,
+                        thumbnail: data.thumbnail || 'https://via.placeholder.com/300x400?text=TikTok+Video',
+                        videoUrl: data.video_url,
+                        videoUrlNoWatermark: data.video_url,
+                        videoUrlWatermark: data.video_url
+                    };
+                }
+                return null;
+            } catch (error) {
+                console.error('TikMate API error:', error);
+                return null;
+            }
+        }
+
+        // Fungsi ekstrak video ID dari URL TikTok
+        function extractVideoId(url) {
+            const patterns = [
+                /\/video\/(\d+)/,
+                /\/v\/(\d+)/,
+                /t\.me\/(\w+)/,
+                /@\w+\/video\/(\d+)/
+            ];
+            
+            for (let pattern of patterns) {
+                const match = url.match(pattern);
+                if (match) return match[1];
+            }
+            return null;
+        }
+
+        // Tampilkan hasil video
+        function displayResult(data) {
+            const thumbnail = document.getElementById('thumbnail');
+            const videoTitle = document.getElementById('videoTitle');
+            
+            if (data.thumbnail) {
+                thumbnail.src = data.thumbnail;
+                thumbnail.alt = 'Video Thumbnail';
+            }
+            
+            videoTitle.textContent = data.title || 'Video TikTok';
+        }
+
+        // Event listener untuk download tanpa watermark
+        document.getElementById('downloadNoWatermark').addEventListener('click', () => {
+            if (currentVideoData) {
+                const videoUrl = currentVideoData.videoUrlNoWatermark || currentVideoData.videoUrl;
+                if (videoUrl) {
+                    downloadVideo(videoUrl, 'tiktok_video_nowatermark.mp4');
+                } else {
+                    showError('⚠️ Video tanpa watermark tidak tersedia');
+                }
+            }
+        });
+
+        // Event listener untuk download dengan watermark
+        document.getElementById('downloadWithWatermark').addEventListener('click', () => {
+            if (currentVideoData) {
+                const videoUrl = currentVideoData.videoUrlWatermark || currentVideoData.videoUrl;
+                if (videoUrl) {
+                    downloadVideo(videoUrl, 'tiktok_video_watermark.mp4');
+                } else {
+                    showError('⚠️ Video dengan watermark tidak tersedia');
+                }
+            }
+        });
+
+        // Fungsi download video
+        function downloadVideo(url, filename) {
+            // Buat link temporary untuk download
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = filename;
+            link.target = '_blank';
+            
+            // Untuk beberapa browser, coba fetch dulu
+            fetch(url)
+                .then(response => response.blob())
+                .then(blob => {
+                    const blobUrl = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = blobUrl;
+                    a.download = filename;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(blobUrl);
+                })
+                .catch(() => {
+                    // Fallback: buka di tab baru
+                    window.open(url, '_blank');
+                });
+        }
+
+        // Helper functions untuk UI
+        function showLoading(show) {
+            const loadingEl = document.getElementById('loading');
+            const downloadBtn = document.getElementById('downloadBtn');
+            
+            if (show) {
+                loadingEl.classList.add('show');
+                downloadBtn.disabled = true;
+            } else {
+                loadingEl.classList.remove('show');
+                downloadBtn.disabled = false;
+            }
+        }
+
+        function showResult() {
+            document.getElementById('result').classList.add('show');
+        }
+
+        function hideResult() {
+            document.getElementById('result').classList.remove('show');
+        }
+
+        function showError(message) {
+            const errorEl = document.getElementById('errorMessage');
+            errorEl.textContent = message;
+            errorEl.classList.add('show');
+            
+            // Auto hide setelah 5 detik
+            setTimeout(() => {
+                hideError();
+            }, 5000);
+        }
+
+        function hideError() {
+            document.getElementById('errorMessage').classList.remove('show');
+        }
+
+        // Tambahan: support enter key
+        document.getElementById('videoUrl').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                document.getElementById('downloadBtn').click();
+            }
+        });
+    </script>
+</body>
+  </html>
